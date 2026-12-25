@@ -1,0 +1,144 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a Glowsill frame",
+        "description": "Type in the frame's address on your home network. If the frame is switched on and on the same Wi-Fi, Home Assistant normally finds it by itself and you won't need this.",
+        "data": {
+          "host": "Address of the frame",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "For example 192.168.1.50 or glowsill-1234.local. You can see it on the frame under Settings.",
+          "port": "Leave this as it is unless you were told otherwise."
+        }
+      },
+      "confirm": {
+        "title": "Allow Home Assistant on the frame",
+        "description": "Press Submit, then look at the screen of {name}. It will ask whether Home Assistant may look after the frame. Tap **Allow** on the frame's screen.\n\nThis can take a little while. Please keep this window open."
+      },
+      "reauth_confirm": {
+        "title": "Allow Home Assistant on the frame again",
+        "description": "{name} no longer recognises Home Assistant. This happens if it was removed on the frame. Press Submit, then tap **Allow** on the frame's screen.\n\nThis can take a little while. Please keep this window open."
+      }
+    },
+    "error": {
+      "declined": "Not now was tapped on the frame. Press Submit to try again, and tap Allow on the frame this time.",
+      "timeout": "Nobody tapped Allow on the frame in time. Press Submit to try again, then tap Allow on the frame's screen.",
+      "busy": "The frame is busy with another request. Wait half a minute, then press Submit to try again.",
+      "cannot_connect": "Could not reach the frame. Check that it is switched on and on the same Wi-Fi as Home Assistant, then try again."
+    },
+    "abort": {
+      "already_configured": "This frame is already added.",
+      "cannot_connect": "Could not talk to this frame. Check that it is switched on and on the same Wi-Fi as Home Assistant.",
+      "wrong_frame": "That is a different frame from the one that was added. Make sure you are tapping Allow on the right one.",
+      "reauth_successful": "Home Assistant is allowed on the frame again."
+    }
+  },
+  "entity": {
+    "button": {
+      "next": {
+        "name": "Next photo"
+      },
+      "previous": {
+        "name": "Previous photo"
+      },
+      "restart": {
+        "name": "Restart"
+      }
+    },
+    "camera": {
+      "screen": {
+        "name": "Screen"
+      }
+    },
+    "switch": {
+      "playing": {
+        "name": "Slideshow playing"
+      },
+      "screen_on": {
+        "name": "Screen on"
+      },
+      "caption": {
+        "name": "Caption"
+      },
+      "sleep_at_night": {
+        "name": "Sleep at night"
+      },
+      "pairs": {
+        "name": "Pair photos"
+      },
+      "skip_junk": {
+        "name": "Skip junk photos"
+      },
+      "season": {
+        "name": "Seasonal photos"
+      },
+      "auto_update": {
+        "name": "Update automatically"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      }
+    },
+    "select": {
+      "photo_time": {
+        "name": "Photo time",
+        "state": {
+          "10_seconds": "10 seconds",
+          "30_seconds": "30 seconds",
+          "1_minute": "1 minute",
+          "5_minutes": "5 minutes",
+          "15_minutes": "15 minutes",
+          "1_hour": "1 hour"
+        }
+      },
+      "clock": {
+        "name": "Clock",
+        "state": {
+          "large": "Large",
+          "small": "Small",
+          "off": "Off"
+        }
+      },
+      "fit": {
+        "name": "Fit",
+        "state": {
+          "fill": "Fill the screen",
+          "whole": "Show the whole photo"
+        }
+      }
+    },
+    "time": {
+      "night_starts": {
+        "name": "Night starts"
+      },
+      "night_ends": {
+        "name": "Night ends"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Photos",
+        "unit_of_measurement": "photos"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "uptime": {
+        "name": "Uptime"
+      },
+      "started_by": {
+        "name": "Started by"
+      }
+    },
+    "update": {
+      "software": {
+        "name": "Software"
+      }
+    }
+  }
+}
