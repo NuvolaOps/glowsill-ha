@@ -49,7 +49,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: GlowsillConfigEntry) -> 
     def _keep_device_current() -> None:
         """Follow name and software version changes on the device card."""
         registry = dr.async_get(hass)
-        device = registry.async_get_device(identifiers={(DOMAIN, entry.unique_id)})
+        ident = (DOMAIN, entry.unique_id)
+        if hasattr(registry, "async_get_device_by_identifier"):   # (HA 2026.12 on; the older lookup goes in 2027.8)
+            device = registry.async_get_device_by_identifier(ident, entry.entry_id)
+        else:
+            device = registry.async_get_device(identifiers={ident})
         if device is None:
             return
         data = coordinator.data

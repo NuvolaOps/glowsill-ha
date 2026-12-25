@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from unittest.mock import AsyncMock, patch
+
 import aiohttp
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.helpers import entity_registry as er
@@ -133,3 +135,15 @@ async def test_diagnostics_redacts_key(hass: HomeAssistant, setup) -> None:
     diag = await async_get_config_entry_diagnostics(hass, setup)
     assert diag["entry"]["key"] == REDACTED
     assert KEY not in str(diag)
+
+
+async def test_resume_shows_at_once(hass: HomeAssistant, setup, entry) -> None:
+    # Paused, then resumed straight after: the refresh after the resume is held back (debounced), so the switch must
+    # show "on" without waiting for it (it used to sit at "off" for ~8 s). The held-back refresh is stood in for here.
+    coordinator = entry.runtime_data.coordinator
+    eid = _eid(hass, "switch", "playing")
+    with patch.object(coordinator, "async_request_refresh", AsyncMock()):
+        await hass.services.async_call("switch", "turn_off", {"entity_id": eid}, blocking=True)
+        assert hass.states.get(eid).state == "off"
+        await hass.services.async_call("switch", "turn_on", {"entity_id": eid}, blocking=True)
+        assert hass.states.get(eid).state == "on"

@@ -22,6 +22,15 @@ _LOGGER = logging.getLogger(__name__)
 type GlowsillConfigEntry = ConfigEntry[GlowsillData]
 
 
+# what an action is known to change in the frame's info, shown before the next poll confirms it
+_ACTION_RESULTS: dict[str, dict[str, Any]] = {
+    "pause": {"paused": True},
+    "resume": {"paused": False},
+    "sleep": {"asleep": True},
+    "wake": {"asleep": False},
+}
+
+
 class GlowsillCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Polls the frame's /api/info."""
 
@@ -53,8 +62,14 @@ class GlowsillCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise UpdateFailed(f"Could not reach the frame: {err}") from err
 
     async def async_do(self, action: str) -> None:
-        """Run an action, then refresh."""
+        """Run an action, show what it's known to change straight away, then refresh.
+
+        (The refresh is debounced: a resume just after a pause would otherwise show for up to 10 s as still paused.)
+        """
         await self._guard(self.client.async_do(action))
+        known = _ACTION_RESULTS.get(action)
+        if known and self.data is not None:
+            self.async_set_updated_data({**self.data, **known})
         await self.async_request_refresh()
 
     async def async_set_settings(self, **settings: Any) -> None:
