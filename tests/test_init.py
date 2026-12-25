@@ -147,3 +147,13 @@ async def test_resume_shows_at_once(hass: HomeAssistant, setup, entry) -> None:
         assert hass.states.get(eid).state == "off"
         await hass.services.async_call("switch", "turn_on", {"entity_id": eid}, blocking=True)
         assert hass.states.get(eid).state == "on"
+
+
+async def test_next_while_someone_uses_the_frame(hass: HomeAssistant, setup, frame, info) -> None:
+    frame.clear_requests()
+    frame.get(f"{BASE}/api/info", json=info)
+    frame.post(f"{BASE}/api/do", status=409, json={"error": "Someone is using the frame right now"})
+    with pytest.raises(HomeAssistantError, match="Someone is using the frame right now"):
+        await hass.services.async_call(
+            "button", "press", {"entity_id": _eid(hass, "button", "next")}, blocking=True
+        )

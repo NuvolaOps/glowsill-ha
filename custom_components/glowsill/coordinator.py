@@ -14,7 +14,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import GlowsillAuthError, GlowsillClient, GlowsillError
+from .api import GlowsillBusy, GlowsillAuthError, GlowsillClient, GlowsillError
 from .const import DOMAIN, MANIFEST_URL, SCAN_INTERVAL, UPDATE_CHECK_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
@@ -89,6 +89,8 @@ class GlowsillCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise HomeAssistantError(
                 "The frame no longer recognises Home Assistant"
             ) from err
+        except GlowsillBusy as err:
+            raise HomeAssistantError(str(err) or "The frame is busy right now") from err
         except GlowsillError as err:
             raise HomeAssistantError(f"The frame did not answer: {err}") from err
 

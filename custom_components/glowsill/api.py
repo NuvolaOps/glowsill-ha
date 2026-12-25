@@ -18,6 +18,10 @@ class GlowsillError(Exception):
     """The frame could not be reached or gave an unexpected answer."""
 
 
+class GlowsillBusy(Exception):
+    """The frame turned the action down for now (someone is using it)."""
+
+
 class GlowsillAuthError(GlowsillError):
     """The frame no longer accepts our key (HTTP 401)."""
 
@@ -99,6 +103,9 @@ class GlowsillClient:
                     raise GlowsillAuthError
                 if resp.status == 503 and raw:
                     raise GlowsillNoImage
+                if resp.status == 409:   # the frame's own words, e.g. someone is using it right now
+                    body = await resp.json(content_type=None)
+                    raise GlowsillBusy(body.get("error") if isinstance(body, dict) else None)
                 if resp.status >= 400:
                     raise GlowsillError(f"Unexpected answer {resp.status}")
                 if raw:
