@@ -128,11 +128,11 @@
       "wifi_signal": {
         "name": "Wi-Fi signal"
       },
-      "uptime": {
-        "name": "Uptime"
-      },
       "started_by": {
         "name": "Started by"
+      },
+      "last_started": {
+        "name": "Last started"
       }
     },
     "update": {

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta
+
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -15,9 +17,9 @@ from homeassistant.components.sensor import (
 from homeassistant.const import (
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
-    UnitOfTime,
 )
 from homeassistant.core import HomeAssistant
+from homeassistant.util import dt as dt_util
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import GlowsillConfigEntry, GlowsillCoordinator
@@ -29,6 +31,15 @@ class GlowsillSensorDescription(SensorEntityDescription):
     """How to read one value from the info."""
 
     value_fn: Callable[[dict[str, Any]], Any]
+
+
+def _last_started(info: dict[str, Any]) -> datetime | None:
+    """When the frame last started: now less its uptime, to the minute (so it doesn't change every poll)."""
+    up = info.get("uptime")
+    if not isinstance(up, (int, float)):
+        return None
+    t = dt_util.utcnow() - timedelta(seconds=up)
+    return t.replace(second=0, microsecond=0)
 
 
 SENSORS = (
@@ -48,13 +59,11 @@ SENSORS = (
         value_fn=lambda i: (i.get("wifi") or {}).get("rssi"),
     ),
     GlowsillSensorDescription(
-        key="uptime",
-        translation_key="uptime",
-        device_class=SensorDeviceClass.DURATION,
-        native_unit_of_measurement=UnitOfTime.SECONDS,
-        suggested_unit_of_measurement=UnitOfTime.HOURS,
+        key="last_started",
+        translation_key="last_started",
+        device_class=SensorDeviceClass.TIMESTAMP,
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda i: i.get("uptime"),
+        value_fn=_last_started,
     ),
     GlowsillSensorDescription(
         key="started_by",
