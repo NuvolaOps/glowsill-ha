@@ -10,7 +10,7 @@
           "port": "Port"
         },
         "data_description": {
-          "host": "For example 192.168.1.50 or glowsill-1234.local. You can see it on the frame under Settings.",
+          "host": "Home Assistant usually finds the frame by itself. If not, type its address, such as 192.168.1.50: your router's list of devices shows it as glowsill-something.",
           "port": "Leave this as it is unless you were told otherwise."
         }
       },
