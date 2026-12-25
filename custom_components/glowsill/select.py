@@ -10,13 +10,13 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .coordinator import GlowsillConfigEntry, GlowsillCoordinator
 from .entity import GlowsillEntity
 
-# seconds -> option key (translated in strings.json)
+# seconds -> option key (translated in strings.json): the same choices as the frame's own Settings
 PHOTO_TIMES: dict[int, str] = {
-    10: "10_seconds",
     30: "30_seconds",
     60: "1_minute",
     300: "5_minutes",
     900: "15_minutes",
+    1800: "30_minutes",
     3600: "1_hour",
 }
 OPTION_TO_SECONDS = {v: k for k, v in PHOTO_TIMES.items()}

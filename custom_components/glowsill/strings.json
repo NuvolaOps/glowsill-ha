@@ -88,11 +88,11 @@
       "photo_time": {
         "name": "Photo time",
         "state": {
-          "10_seconds": "10 seconds",
           "30_seconds": "30 seconds",
           "1_minute": "1 minute",
           "5_minutes": "5 minutes",
           "15_minutes": "15 minutes",
+          "30_minutes": "30 minutes",
           "1_hour": "1 hour"
         }
       },
